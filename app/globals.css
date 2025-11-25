@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #05060a;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0ea5e9;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #38bdf8;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(120deg, #00f0ff 0%, #ff3cd6 45%, #ffb25f 90%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass morphism effect */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hero-gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(0, 165, 180, 0.45), transparent 45%),
+    radial-gradient(circle at 80% 10%, rgba(240, 22, 190, 0.3), transparent 40%),
+    radial-gradient(circle at 40% 80%, rgba(255, 115, 0, 0.35), transparent 55%),
+    radial-gradient(circle at 70% 70%, rgba(0, 96, 109, 0.35), transparent 45%);
+  filter: blur(55px);
+  opacity: 0.85;
+  animation: pulse 22s ease-in-out infinite alternate;
+}
+
+.neon-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 165, 180, 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(240, 22, 190, 0.12) 1px, transparent 1px);
+  background-size: 90px 90px;
+  animation: drift 38s linear infinite;
+  opacity: 0.4;
+  mix-blend-mode: screen;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.6;
+    transform: scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.12) rotate(2deg);
+  }
+}
+
+@keyframes drift {
+  0% {
+    background-position: 0 0, 0 0;
+  }
+  100% {
+    background-position: 90px 90px, 90px 90px;
+  }
+}
+
